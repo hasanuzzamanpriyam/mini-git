@@ -26,6 +26,9 @@ type indexEntry struct {
 	path      string
 }
 
+// createIndexEntry creates an index entry from a file.
+// Uses cross-platform os.FileInfo methods instead of syscall.Stat_t
+// so it works on Windows, Linux, and macOS.
 func createIndexEntry(filename, fileHash string) indexEntry {
 	indexEntry := indexEntry{}
 	fileInfo, err := os.Stat(filename)
