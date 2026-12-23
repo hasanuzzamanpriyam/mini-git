@@ -5,6 +5,7 @@ import (
 	"os"
 )
 
+// getUserName returns the Git username from GOGIT_USERNAME environment variable.
 func getUserName() string {
 	name := os.Getenv("GOGIT_USERNAME")
 	if name == "" {
@@ -13,6 +14,7 @@ func getUserName() string {
 	return name
 }
 
+// getPassword returns the Git password from GOGIT_PASSWORD environment variable.
 func getPassword() string {
 	pass := os.Getenv("GOGIT_PASSWORD")
 	if pass == "" {
@@ -21,6 +23,7 @@ func getPassword() string {
 	return pass
 }
 
+// getEmail returns the Git email from GOGIT_EMAIL environment variable.
 func getEmail() string {
 	email := os.Getenv("GOGIT_EMAIL")
 	if email == "" {
@@ -29,6 +32,7 @@ func getEmail() string {
 	return email
 }
 
+// paddInteger pads an integer to the given byte size using big-endian encoding.
 func paddInteger(n int, size int) []byte {
 	if size == 2 {
 		b := make([]byte, size)
@@ -41,6 +45,7 @@ func paddInteger(n int, size int) []byte {
 	return b
 }
 
+// setCorrectMode normalizes the file mode to a valid Git mode (0x1ED or 0x1A4).
 func setCorrectMode(mode int) int {
 	const mask = 0x1FF // Mask to extract the last 9 bits
 	const validMode1 = 0x1ED
