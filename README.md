@@ -71,3 +71,7 @@ GOGIT_PASSWORD=password
 
 - [git-scm](https://git-scm.com/)
 - [pygit](https://benhoyt.com/writings/pygit/)
+
+## License
+
+This project is for educational purposes only.
