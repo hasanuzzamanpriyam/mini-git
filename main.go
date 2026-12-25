@@ -62,6 +62,10 @@ func main() {
 		gitPush(*remote, *userName, *password)
 	case "version":
 		fmt.Println("gogit version 0.0.1")
+	default:
+		fmt.Fprintf(os.Stderr, "unknown command: %s\n", os.Args[1])
+		fmt.Fprintln(os.Stderr, "Available commands: init, hash-object, add, ls-files, cat-file, status, tree, commit, push, version")
+		os.Exit(1)
 	}
 
 }
